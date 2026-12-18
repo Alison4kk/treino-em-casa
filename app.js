@@ -43,7 +43,7 @@ const rec = k => S.days[k];
 const scheduledFor = k => plan(sched()[parse(k).getDay()]);
 const workoutFor = k => { const r = rec(k); return r && 'w' in r ? plan(r.w) : scheduledFor(k); };
 const img = (e, tag) => D.images[e.img]
-  ? `<img src="img/${e.img}.png" alt="${esc(D.images[e.img])}: posição inicial e final" loading="lazy">`
+  ? `<img src="img/${e.img}.webp" alt="${esc(D.images[e.img])}: posição inicial e final" loading="lazy">`
   : `<span class="noimg">${esc(tag || '')}</span>`;
 
 // ---------- Pontos, sequência e conquistas ----------
@@ -295,7 +295,7 @@ function render() {
 let edit = null, pickImg = '';
 function drawPick() {
   $('f-img').innerHTML = `<button type="button" data-img="" aria-pressed="${!pickImg}">Sem imagem</button>` +
-    Object.entries(D.images).map(([id, n]) => `<button type="button" data-img="${id}" aria-pressed="${pickImg === id}" title="${n}"><img src="img/${id}.png" alt="${n}"></button>`).join('');
+    Object.entries(D.images).map(([id, n]) => `<button type="button" data-img="${id}" aria-pressed="${pickImg === id}" title="${n}"><img src="img/${id}.webp" alt="${n}"></button>`).join('');
 }
 function openEx(pi, i) {
   const e = i == null ? { name: '', sets: 3, reps: '10–12', note: '', img: '', steps: [], care: '' } : plans()[pi].exercises[i];
