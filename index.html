@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treino em casa</title>
+<meta name="description" content="App de treino full-body em casa: três treinos com ilustrações, calendário, edição dos exercícios, pontos e conquistas, com sincronização na nuvem pelo JSONBin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <h1>Treino em casa</h1>
+    </div>
+    <div class="stats" id="stats" aria-live="polite"></div>
+    <nav class="tabs" aria-label="Seções">
+      <a href="#hoje" data-v="hoje">Hoje</a>
+      <a href="#calendario" data-v="calendario">Calendário</a>
+      <a href="#treinos" data-v="treinos">Treinos</a>
+      <a href="#progresso" data-v="progresso">Progresso</a>
+      <a href="#dados" data-v="dados">Dados</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="v-hoje" class="view"></section>
+  <section id="v-calendario" class="view" hidden></section>
+  <section id="v-treinos" class="view" hidden></section>
+  <section id="v-progresso" class="view" hidden></section>
+  <section id="v-dados" class="view" hidden></section>
+  <p class="sync" id="sync">Carregando…</p>
+</main>
+
+<div class="rest" id="rest" hidden>
+  <span>Descanso</span>
+  <b id="rest-t">1:30</b>
+  <button type="button" id="rest-add">+30 s</button>
+  <button type="button" id="rest-skip">Pular</button>
+</div>
+
+<input type="file" id="imp" accept="application/json,.json" hidden>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<dialog id="dlg">
+  <form id="ex-form" method="dialog">
+    <h2 id="dlg-title">Editar exercício</h2>
+    <label>Nome<input id="f-name" required maxlength="80"></label>
+    <div class="row3">
+      <label>Séries<input id="f-sets" type="number" min="1" max="10" required></label>
+      <label>Repetições<input id="f-reps" maxlength="40" placeholder="10–12"></label>
+    </div>
+    <label>Observação<input id="f-note" maxlength="120" placeholder="descida de 3 segundos · banco reto"></label>
+    <fieldset>
+      <legend>Ilustração</legend>
+      <div class="pick" id="f-img"></div>
+    </fieldset>
+    <label>Como fazer <small>(um passo por linha)</small><textarea id="f-steps" rows="5"></textarea></label>
+    <label>Cuidado<input id="f-care" maxlength="200"></label>
+    <div class="acts">
+      <button type="button" class="ghost" id="f-cancel">Cancelar</button>
+      <button type="submit" class="pri" id="f-save">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
