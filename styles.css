@@ -242,3 +242,14 @@ legend{font-weight:600;font-size:15px;margin-bottom:6px}
   .stats .xpbar{max-width:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Bi-set e reset dos treinos */
+.ex.bix{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.ex.bix.done{border-color:var(--or)}
+.ex .bi{margin:0;align-self:flex-start;background:color-mix(in srgb,var(--blue) 12%,transparent);color:light-dark(#1b5fb5,#7fb2f0);border-radius:10px;padding:3px 12px;font-size:14px;font-weight:600}
+.erow small.bi{display:block;color:light-dark(#1b5fb5,#7fb2f0);font-weight:600}
+.resetbar{display:flex;gap:12px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--soft);border-radius:var(--r);padding:12px 16px;margin:16px 0}
+.resetbar p{margin:0;color:var(--mut)}
+dialog label.inline{flex-direction:row;align-items:center;gap:10px}
+dialog label.inline input{width:20px;height:20px;margin:0;accent-color:var(--or)}
+.resetbar button:disabled{opacity:.45;cursor:not-allowed}

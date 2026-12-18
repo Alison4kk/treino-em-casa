@@ -42,6 +42,8 @@ const plan = id => plans().find(p => p.id === id) || null;
 const rec = k => S.days[k];
 const scheduledFor = k => plan(sched()[parse(k).getDay()]);
 const workoutFor = k => { const r = rec(k); return r && 'w' in r ? plan(r.w) : scheduledFor(k); };
+// Índice do par de bi-set do exercício i (bi: true liga o exercício ao seguinte), ou null.
+const biWith = (w, i) => w.exercises[i]?.bi && w.exercises[i + 1] ? i + 1 : w.exercises[i - 1]?.bi ? i - 1 : null;
 const img = (e, tag) => D.images[e.img]
   ? `<img src="img/${e.img}.webp" alt="${esc(D.images[e.img])}: posição inicial e final" loading="lazy">`
   : `<span class="noimg">${esc(tag || '')}</span>`;
@@ -176,10 +178,12 @@ function renderHoje() {
       <ol>${D.warmup.map(([a, b]) => `<li><b>${a}:</b> ${b}</li>`).join('')}</ol></details>`;
   h += '<div class="exs">' + w.exercises.map((e, i) => {
     const n = r.sets?.[e.id] || 0, ok = n >= e.sets, tag = w.id + (i + 1);
-    return `<article class="ex${ok ? ' done' : ''}"><div class="pic">${img(e, tag)}</div><div class="body">
+    const pair = biWith(w, i), bi = pair == null ? ''
+      : `<p class="bi">Bi-set com ${esc(w.id + (pair + 1))} · ${pair > i ? 'emende no próximo, sem descanso' : 'agora descanse'}</p>`;
+    return `<article class="ex${ok ? ' done' : ''}${pair == null ? '' : ' bix'}"><div class="pic">${img(e, tag)}</div><div class="body">
       <div class="head"><div class="t"><span class="code">${esc(tag)}</span><h3>${esc(e.name)}</h3></div>
       <button type="button" class="check big" role="checkbox" aria-checked="${ok}" aria-label="${esc(e.name)} feito" data-act="exdone" data-e="${esc(e.id)}" ${future ? 'disabled' : ''}>${IC.check}</button></div>
-      <p class="dose" style="margin:0">${esc(e.sets)} × ${esc(e.reps)}${e.note ? ` <span>· ${esc(e.note)}</span>` : ''}</p>
+      <p class="dose" style="margin:0">${esc(e.sets)} × ${esc(e.reps)}${e.note ? ` <span>· ${esc(e.note)}</span>` : ''}</p>${bi}
       <div class="sets"><span>Séries</span>${Array.from({ length: e.sets }, (_, j) => `<button type="button" class="set" data-act="set" data-e="${esc(e.id)}" data-j="${j}" aria-pressed="${j < n}" aria-label="Série ${j + 1}" ${future ? 'disabled' : ''}>${j + 1}</button>`).join('')}</div>
       ${e.steps?.length || e.care ? `<details class="how"><summary>Como fazer</summary>${e.steps?.length ? `<ol>${e.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}${e.care ? `<p><b>Cuidado:</b> ${esc(e.care)}</p>` : ''}</details>` : ''}
     </div></article>`;
@@ -227,6 +231,8 @@ function renderTreinos() {
   const ps = plans();
   $('v-treinos').innerHTML = `<h2>Seus treinos</h2>
     <p class="sub">Edite nomes, exercícios, séries e ilustrações. As mudanças valem para os próximos treinos; o histórico fica como está.</p>
+    <div class="resetbar"><p>${S.plans ? 'Você personalizou seus treinos. Resetar troca tudo pelos treinos padrão do app; o histórico e os pontos continuam.' : 'Você está usando os treinos padrão do app.'}</p>
+      <button type="button" class="ghost" data-act="reset"${S.plans ? '' : ' disabled'}>Resetar treinos</button></div>
     ${ps.map((p, pi) => `<div class="plan" style="--c:${okColor(p.color)}">
       <div class="ph"><span class="tag" style="background:${okColor(p.color)}">${esc(p.id)}</span>
         <input id="pn-${esc(p.id)}" aria-label="Nome do treino" data-act="pname" data-p="${pi}" value="${esc(p.name)}" maxlength="40">
@@ -234,23 +240,22 @@ function renderTreinos() {
         <button type="button" class="icon" data-act="pdel" data-p="${pi}" aria-label="Excluir ${esc(p.name)}">${IC.trash}</button></div>
       <input id="pf-${esc(p.id)}" class="focus" aria-label="Foco do treino" data-act="pfocus" data-p="${pi}" value="${esc(p.focus)}" placeholder="Foco principal" maxlength="120">
       <div>${p.exercises.map((e, i) => `<div class="erow"><div class="thumb">${img(e, p.id + (i + 1))}</div>
-        <div><b>${esc(p.id)}${i + 1}. ${esc(e.name)}</b><small>${esc(e.sets)} × ${esc(e.reps)}${e.note ? ' · ' + esc(e.note) : ''}</small></div>
+        <div><b>${esc(p.id)}${i + 1}. ${esc(e.name)}</b><small>${esc(e.sets)} × ${esc(e.reps)}${e.note ? ' · ' + esc(e.note) : ''}</small>${biWith(p, i) != null ? `<small class="bi">Bi-set com ${esc(p.id)}${biWith(p, i) + 1}</small>` : ''}</div>
         <div class="btns"><button type="button" class="icon" data-act="mv" data-p="${pi}" data-i="${i}" data-n="-1" aria-label="Subir" ${i ? '' : 'disabled'}>${IC.up}</button>
         <button type="button" class="icon" data-act="mv" data-p="${pi}" data-i="${i}" data-n="1" aria-label="Descer" ${i < p.exercises.length - 1 ? '' : 'disabled'}>${IC.down}</button>
         <button type="button" class="icon" data-act="exedit" data-p="${pi}" data-i="${i}" aria-label="Editar ${esc(e.name)}">${IC.edit}</button>
         <button type="button" class="icon" data-act="exdel" data-p="${pi}" data-i="${i}" aria-label="Excluir ${esc(e.name)}">${IC.trash}</button></div></div>`).join('')}</div>
       <div class="addrow"><button type="button" class="ghost" data-act="exadd" data-p="${pi}">+ Adicionar exercício</button></div></div>`).join('')}
-    <div class="addrow block"><button type="button" class="pri" data-act="padd">+ Novo treino</button>
-      <button type="button" class="ghost" data-act="reset"${S.plans ? '' : ' disabled'}>Restaurar os treinos originais</button></div>
+    <div class="addrow block"><button type="button" class="pri" data-act="padd">+ Novo treino</button></div>
     <div class="block"><h3>Guia do treino</h3><div class="guide">
-      <section><h4>Como usar</h4><p>Faça os treinos em dias alternados, por exemplo segunda (A), quarta (B) e sexta (C). Cada treino trabalha o corpo todo em cerca de 45 minutos.</p>
-        <p><b>Equipamento:</b> halteres reguláveis (até 10 kg cada), a barra que une os halteres (até cerca de 20 kg) e o banco inclinável com extensora/flexora, apoio de rosca Scott e elásticos.</p></section>
-      <section><h4>Séries, descanso e carga</h4><p>3 séries por exercício, na faixa indicada. Termine cada série sentindo que conseguiria fazer só mais 1 ou 2 repetições com boa técnica.</p>
-        <p>Descanso de 60 a 90 segundos entre séries; 2 minutos depois dos exercícios de perna.</p>
-        <p>Com no máximo 10 kg por halter, as pernas ficam “leves” rápido: por isso os treinos usam exercícios unilaterais, descida lenta de 3 segundos e pausa de 1 segundo embaixo.</p>
+      <section><h4>Como usar</h4><p>Faça os treinos em dias alternados, por exemplo segunda (A), quarta (B) e sexta (C). O foco é peito, bíceps, tríceps e abdômen, com um exercício de perna por treino para manter. Cada treino leva cerca de 50 minutos.</p>
+        <p><b>Equipamento:</b> halteres reguláveis (até 10 kg cada), a barra que une os halteres (até cerca de 20 kg) e o banco inclinável com apoio de rosca Scott e elásticos.</p></section>
+      <section><h4>Séries, descanso e carga</h4><p>3 ou 4 séries por exercício, na faixa indicada. Termine cada série sentindo que conseguiria fazer só mais 1 ou 2 repetições com boa técnica.</p>
+        <p>Descanso de 60 a 90 segundos entre séries; 2 minutos depois do exercício de perna.</p>
+        <p><b>Bi-set:</b> os dois exercícios de braço de cada treino são feitos em dupla. Faça uma série do primeiro, emende uma do segundo sem descanso e só então descanse. O cronômetro já segue essa ordem.</p>
         <p><b>Nas primeiras 2 semanas:</b> faça só 2 séries por exercício e use uma carga confortável.</p></section>
-      <section><h4>Progressão</h4><p>Quando fizer o topo da faixa nas 3 séries com boa técnica, aumente a dificuldade no treino seguinte, nesta ordem:</p>
-        <ol><li><b>Aumente a carga</b> em 1 a 2 kg por halter e volte ao início da faixa.</li><li><b>Já está nos 10 kg?</b> Descida mais lenta (4 a 5 s) ou pausa de 2 s na parte mais difícil.</li><li><b>Faça uma 4ª série</b> nos exercícios principais (A1, A2, B1, B4, C1, C2).</li><li><b>Combine com o elástico</b> do banco para deixar o final do movimento mais pesado.</li></ol></section>
+      <section><h4>Progressão</h4><p>Quando fizer o topo da faixa em todas as séries com boa técnica, aumente a dificuldade no treino seguinte, nesta ordem:</p>
+        <ol><li><b>Aumente a carga</b> em 1 a 2 kg por halter e volte ao início da faixa.</li><li><b>Já está nos 10 kg?</b> No peito isso chega rápido: desça em 3 a 4 segundos e pause 1 segundo embaixo, ou suba para 15 a 20 repetições.</li><li><b>Faça uma 4ª série</b> nos bi-sets de braço.</li><li><b>Combine com o elástico</b> do banco para deixar o final do movimento mais pesado.</li></ol></section>
       <section><h4>Cuidados gerais</h4><ul><li>Dor articular aguda ou que piora durante o exercício é sinal para parar; cansaço muscular e queimação são normais.</li><li>Confira se os pinos ou travas dos halteres e da barra estão bem presos antes de cada exercício.</li><li>Beba água e durma bem: a recuperação acontece nos dias entre os treinos.</li><li>Se você tem alguma lesão, problema de coluna, cardíaco ou de pressão, converse com um médico antes de começar.</li></ul></section>
     </div></div>`;
 }
@@ -302,7 +307,7 @@ function openEx(pi, i) {
   edit = { pi, i };
   $('dlg-title').textContent = i == null ? 'Novo exercício' : 'Editar exercício';
   $('f-name').value = e.name; $('f-sets').value = e.sets; $('f-reps').value = e.reps; $('f-note').value = e.note || '';
-  $('f-steps').value = (e.steps || []).join('\n'); $('f-care').value = e.care || '';
+  $('f-steps').value = (e.steps || []).join('\n'); $('f-care').value = e.care || ''; $('f-bi').checked = !!e.bi;
   pickImg = e.img || ''; drawPick();
   $('dlg').showModal();
 }
@@ -317,6 +322,7 @@ $('ex-form').addEventListener('submit', ev => {
     reps: $('f-reps').value.trim(), note: $('f-note').value.trim(), img: pickImg,
     steps: $('f-steps').value.split('\n').map(s => s.trim()).filter(Boolean), care: $('f-care').value.trim()
   };
+  if ($('f-bi').checked) e.bi = true;
   editPlans(ps => { if (i == null) ps[pi].exercises.push(e); else ps[pi].exercises[i] = e; });
   $('dlg').close();
 });
@@ -329,10 +335,12 @@ document.addEventListener('click', ev => {
   const d = b.dataset, k = ui.sel;
   switch (d.act) {
     case 'set': {
-      const e = workoutFor(k)?.exercises.find(x => x.id === d.e); if (!e) return;
+      const w = workoutFor(k), ei = w?.exercises.findIndex(x => x.id === d.e) ?? -1, e = w?.exercises[ei]; if (!e) return;
       const j = +d.j; let up = false;
       updateDay(k, r => { const n = r.sets[e.id] || 0; up = j >= n; r.sets[e.id] = up ? j + 1 : j; });
-      if (up && !rec(k)?.at && (rec(k)?.sets[e.id] || 0) <= e.sets) startRest(REST);
+      // No primeiro exercício de um bi-set não tem descanso: emenda direto no segundo.
+      const goNext = biWith(w, ei) > ei && (rec(k)?.sets[w.exercises[ei + 1].id] || 0) < w.exercises[ei + 1].sets;
+      if (up && !goNext && !rec(k)?.at && (rec(k)?.sets[e.id] || 0) <= e.sets) startRest(REST);
       if (rec(k)?.at) stopRest();
       break;
     }
@@ -361,7 +369,7 @@ document.addEventListener('click', ev => {
     }); break;
     case 'reset': {
       const prev = S.plans; S.plans = null; S.pt = Date.now(); save(true); render();
-      toast('Treinos originais restaurados.', '', () => { S.plans = prev; S.pt = Date.now(); save(true); render(); });
+      toast('Treinos resetados para o padrão.', '', () => { S.plans = prev; S.pt = Date.now(); save(true); render(); });
       break;
     }
     case 'mv': editPlans(ps => { const ex = ps[+d.p].exercises, i = +d.i, j = i + +d.n; [ex[i], ex[j]] = [ex[j], ex[i]]; }); break;
