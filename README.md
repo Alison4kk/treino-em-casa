@@ -11,6 +11,7 @@ App de treino full-body em casa: três treinos (A, B e C) com ilustrações, cal
 - `data.js`: treinos padrão, aquecimento e lista de ilustrações
 - `app.js`: telas, gamificação e sincronização
 - `img/`: ilustrações dos exercícios (início e fim do movimento)
+- `icons/` e `manifest.webmanifest`: ícone do app e dados para instalar na tela inicial
 
 ## Publicar no GitHub Pages
 
@@ -19,6 +20,13 @@ App de treino full-body em casa: três treinos (A, B e C) com ilustrações, cal
 3. Em um ou dois minutos o app fica em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
 
 O código fica público, mas seus dados não: eles ficam no seu navegador e no seu bin privado do JSONBin.
+
+## Instalar no celular
+
+- **iPhone:** abra o site no Safari, toque em **Compartilhar → Adicionar à Tela de Início**. O app abre em tela cheia, com o ícone e o nome "Treino".
+- **Android:** no Chrome, menu **⋮ → Adicionar à tela inicial** (ou **Instalar app**).
+
+No iPhone, o app da tela de início guarda os dados separado do Safari. Para ver o mesmo histórico nos dois, conecte os dois ao mesmo bin na aba **Dados**.
 
 ## Salvar na nuvem (JSONBin)
 
