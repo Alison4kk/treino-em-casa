@@ -13,6 +13,12 @@ App de treino full-body em casa: três treinos (A, B e C) com ilustrações, cal
 - `img/`: ilustrações dos exercícios (início e fim do movimento)
 - `icons/` e `manifest.webmanifest`: ícone do app e dados para instalar na tela inicial
 
+## Créditos das ilustrações
+
+- Crucifixo, crunch, flexão, rosca martelo, rosca concentrada, mergulho, bicicleta, supino fechado, tríceps francês, tríceps acima da cabeça e prancha lateral: Everkinetic, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Weight_training_diagrams), licença [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Foram adaptadas (início e fim lado a lado, fundo cinza) e seguem a mesma licença.
+- Dead bug: [WorkoutLabs](https://workoutlabs.com), uso pessoal.
+- As demais foram geradas com o Gemini.
+
 ## Publicar no GitHub Pages
 
 1. Crie um repositório (público, no plano gratuito) e envie estes arquivos para a branch `main`.

@@ -17,14 +17,14 @@ window.DEFAULTS = {
         { id: 'rosca-scott', name: 'Rosca Scott com barra', sets: 3, reps: '10–12', note: 'no apoio do banco', img: 'b5', bi: true,
           steps: ['Sente no banco com a parte de trás dos braços apoiada na almofada do Scott.', 'Segure a barra (ou um halter) com as palmas para cima, braços quase estendidos.', 'Suba a carga dobrando os cotovelos, sem tirar os braços da almofada.', 'Desça devagar até quase estender, sem travar o cotovelo.'],
           care: 'na descida, controle o peso; é aqui que o cotovelo pode se machucar.' },
-        { id: 'triceps-frances', name: 'Tríceps francês com halter', sets: 3, reps: '10–12', note: 'deitado no banco', img: 'c5',
-          steps: ['Deite no banco segurando um halter com as duas mãos acima do peito, braços estendidos.', 'Mantendo os cotovelos apontados para o teto, dobre-os e leve o halter para trás da cabeça.', 'Estenda os cotovelos voltando à posição inicial.'],
+        { id: 'triceps-frances', name: 'Tríceps francês com halteres', sets: 3, reps: '10–12', note: 'deitado no banco', img: 'c5',
+          steps: ['Deite no banco com um halter em cada mão, palmas viradas uma para a outra, braços estendidos acima do peito.', 'Mantendo os cotovelos apontados para o teto, dobre-os e leve os halteres para os lados da cabeça.', 'Estenda os cotovelos voltando à posição inicial.'],
           care: 'os cotovelos não devem abrir para os lados.' },
         { id: 'goblet', name: 'Agachamento goblet com halter', sets: 3, reps: '12–15', note: 'descida de 3 segundos · 1 halter de 10 kg', img: 'a1',
           steps: ['Segure um halter na vertical, junto ao peito, com as duas mãos.', 'Pés um pouco mais abertos que o quadril, pontas levemente para fora.', 'Desça sentando entre os calcanhares, peito aberto e costas retas, até a coxa ficar paralela ao chão (ou o mais baixo que conseguir sem arredondar a lombar).', 'Pause 1 segundo e suba empurrando o chão com o pé inteiro.'],
           care: 'joelhos acompanham a direção das pontas dos pés, sem cair para dentro.' },
         { id: 'crunch', name: 'Abdominal crunch', sets: 3, reps: '15–20', note: 'halter no peito quando ficar fácil', img: 'crunch',
-          steps: ['Deite de costas no chão, joelhos dobrados e pés apoiados.', 'Cruze as mãos no peito ou apoie-as de leve atrás da cabeça, sem puxar o pescoço.', 'Enrole o tronco tirando as escápulas do chão, aproximando as costelas do quadril.', 'Segure 1 segundo e desça devagar.'],
+          steps: ['Deite de costas no chão com as panturrilhas apoiadas no banco (ou joelhos dobrados e pés no chão).', 'Cruze as mãos no peito ou apoie-as de leve atrás da cabeça, sem puxar o pescoço.', 'Enrole o tronco tirando as escápulas do chão, aproximando as costelas do quadril.', 'Segure 1 segundo e desça devagar.'],
           care: 'a lombar fica no chão; o movimento é curto, não é sentar.' },
         { id: 'prancha', name: 'Prancha', sets: 3, reps: '30–45 segundos', note: '', img: 'a6',
           steps: ['Apoie os antebraços no chão, cotovelos abaixo dos ombros.', 'Estenda as pernas e apoie as pontas dos pés.', 'Mantenha o corpo em linha reta da cabeça aos calcanhares, contraindo abdômen e glúteos.'],
@@ -60,11 +60,11 @@ window.DEFAULTS = {
     },
     {
       id: 'C', name: 'Treino C', color: '#0f9d8a',
-      focus: 'Supino fechado, pullover, rosca concentrada + tríceps acima da cabeça, terra romeno, abdômen',
+      focus: 'Supino fechado com barra, pullover, rosca concentrada + tríceps acima da cabeça, terra romeno, abdômen',
       exercises: [
-        { id: 'supino-fechado', name: 'Supino fechado com halteres', sets: 4, reps: '10–12', note: 'halteres encostados, palmas para dentro', img: 'supino-fechado',
-          steps: ['Deite no banco reto com um halter em cada mão, palmas viradas uma para a outra e os halteres encostados.', 'Comece com os braços estendidos acima do peito.', 'Desça os halteres juntos até tocar o meio do peito, cotovelos rentes ao corpo.', 'Empurre de volta, mantendo os halteres pressionados um contra o outro.'],
-          care: 'cotovelos perto do corpo; apertar um halter contra o outro aumenta o trabalho do peito.' },
+        { id: 'supino-fechado', name: 'Supino fechado com barra', sets: 4, reps: '10–12', note: 'barra montada (até ~20 kg) · mãos na largura dos ombros', img: 'supino-fechado',
+          steps: ['Deite no banco reto, pés firmes no chão, e segure a barra com as mãos na largura dos ombros (mais fechado que no supino normal).', 'Comece com os braços estendidos, barra acima do peito.', 'Desça a barra até a parte de baixo do peito, cotovelos rentes ao corpo.', 'Empurre de volta até estender os braços.'],
+          care: 'não feche demais as mãos (isso força o punho) e não deixe os cotovelos abrirem.' },
         { id: 'pullover', name: 'Pullover com halter', sets: 3, reps: '12', note: 'banco reto', img: 'c3',
           steps: ['Deite no banco e segure um halter com as duas mãos acima do peito, braços quase estendidos.', 'Leve o halter para trás da cabeça num arco, cotovelos levemente dobrados, até sentir alongar o peito e as costas.', 'Volte pelo mesmo arco até acima do peito.'],
           care: 'só desça até onde os ombros ficam confortáveis; costelas “fechadas”, sem arquear as costas.' },
@@ -99,6 +99,9 @@ window.DEFAULTS = {
   images: {
     a1: 'Agachamento goblet', a2: 'Supino reto', a3: 'Remada unilateral', a4: 'Elevação lateral', a5: 'Extensora', a6: 'Prancha',
     b1: 'Terra romeno', b2: 'Supino inclinado', b3: 'Remada curvada', b4: 'Agachamento búlgaro', b5: 'Rosca Scott', b6: 'Elevação de pernas',
-    c1: 'Agachamento sumô', c2: 'Desenvolvimento', c3: 'Pullover', c4: 'Mesa flexora', c5: 'Tríceps francês', c6: 'Ponte de glúteo'
+    c1: 'Agachamento sumô', c2: 'Desenvolvimento', c3: 'Pullover', c4: 'Mesa flexora', c5: 'Tríceps francês', c6: 'Ponte de glúteo',
+    crucifixo: 'Crucifixo', crunch: 'Abdominal crunch', flexao: 'Flexão de braço', 'rosca-martelo': 'Rosca martelo', mergulho: 'Mergulho no banco',
+    bicicleta: 'Abdominal bicicleta', 'supino-fechado': 'Supino fechado', 'rosca-concentrada': 'Rosca concentrada', 'triceps-cima': 'Tríceps acima da cabeça',
+    'prancha-lateral': 'Prancha lateral', 'dead-bug': 'Dead bug'
   }
 };
